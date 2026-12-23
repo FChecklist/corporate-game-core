@@ -23,7 +23,7 @@ Games are separate Cloudflare repos. A game vendors this core (sources land in `
 ```
 bun tools/vendor.ts ../my-game --expect 0.1.0
 ```
-This copies the sources to `my-game/vendor/game-core/` and writes `CORE_VERSION` (version + commit). The game commits that folder; upgrading is a deliberate re-run with a new `--expect`. `VERSION` is the single version source; a release is a git tag `core-X.Y.Z`.
+This copies the sources to `my-game/vendor/game-core/` and writes `CORE_VERSION` (version + commit). The game commits that folder; upgrading is a deliberate re-run with a new `--expect`. `VERSION` is the single version source. The repository has no git release tags; every version is listed in `docs/VERSIONS.md`.
 
 Coders do not test here; independent test authors own the conformance suite.
 
