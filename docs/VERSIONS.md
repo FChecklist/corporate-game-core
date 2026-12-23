@@ -1,4 +1,4 @@
-# Version history of the core (0.1.0 to 0.7.0) and what each site must re-vendor
+# Version history of the core (0.1.0 to 0.9.11) and what each site must re-vendor
 Re-vendor with `bun tools/vendor.ts <repo> --expect <version>`; the copy lands in `vendor/game-core/`. A site can jump straight to the latest version; the table says who is affected by each step.
 
 | Version | Added | Who re-vendors |
