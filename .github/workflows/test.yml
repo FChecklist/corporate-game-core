@@ -1,4 +1,11 @@
-# Runs every test file with bun on each pull request and on each push to main. Nothing here deploys or touches a live database. (AUD-GCR-04, 23 Dec 2026)
+# Runs the tests of the games still being worked on, with bun, on each pull request and on each push to main. Nothing here deploys or touches a live database. (AUD-GCR-04, 23 Dec 2026)
+#
+# Which tests run: only the kept products (Lucky Draw today; Housie, Bingo and shared core tests go in
+# the KEPT_TESTS list below when they are added).
+# Left out on purpose: tests/luck-owner (Luck by Chance), tests/tictactoe-owner (Tic Tac Toe) and
+# tests/snakes-owner (Snakes and Ladders). The owner stopped all work on those three games on
+# 23 Dec 2026 and chose (answer A) to leave their tests out of this check rather than fix them.
+# No test was edited, deleted or skipped. To bring a game back, add its folder to KEPT_TESTS.
 name: test
 on:
   pull_request:
@@ -10,8 +17,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      # Paths start with ./ so bun treats them as folders, not as name filters.
+      KEPT_TESTS: ./tests/luckydraw-owner
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install
-      - run: bun test
+      - run: bun test $KEPT_TESTS
