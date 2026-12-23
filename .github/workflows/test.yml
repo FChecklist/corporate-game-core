@@ -1,0 +1,17 @@
+# Runs every test file with bun on each pull request and on each push to main. Nothing here deploys or touches a live database. (AUD-GCR-04, 23 Dec 2026)
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bun test
