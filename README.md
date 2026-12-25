@@ -17,6 +17,11 @@ One common engine for the six Corporate Games (Tambola, Bingo, Tic Tac Toe, Snak
 | `packages/core` | roles, participation, ID rules, start modes, pause clock, organizer flow, copy-from-game, retention, plug-in interface, reference rules modules |
 | `packages/ui` | Tambola CSS tokens (retro + modern), 44 px rules, EN button, guided error, golden button |
 | `packages/wording` | plain-words messages, retention line, wording guard word lists |
+| `packages/bingo` | Bingo rules module: cards, play rules, settlement from the public call log |
+| `packages/tictactoe` | Tic Tac Toe rules module |
+| `packages/snakes` | Snakes and Ladders rules module |
+| `packages/luck` | Luck by Chance rules module |
+| `packages/luckydraw` | Lucky Draw rules module |
 
 ## Pinning an exact version in a game
 Games are separate Cloudflare repos. A game vendors this core (sources land in `vendor/game-core/packages/<pkg>/src`, plain relative imports; see docs/ENTRY_POINTS.md):
@@ -29,8 +34,8 @@ Coders do not test here; independent test authors own the conformance suite.
 
 ## Still stubbed / notes
 - Prize auto-planner: extracted unchanged from Tambola frozen-1.9.0 (`packages/core/src/prize-planner.js`, wrapped by `planner.ts`).
-- No game-specific rules modules (Bingo, TTT, Snakes, Luck) yet; only Elimination and Lucky Draw reference engines (`elimination.ts`, `luckydraw.ts`).
-- No server/storage, PDF, e-mail or console code; Claim engine (called numbers, claim check) is not extracted.
+- Rules modules exist for Bingo, Tic Tac Toe, Snakes and Ladders, Luck by Chance and Lucky Draw (one package each); `packages/core` also keeps the Elimination and Lucky Draw reference engines (`elimination.ts`, `luckydraw.ts`). There is no Tambola rules module.
+- No server/storage, PDF, e-mail or console code; the Tambola claim engine (called numbers, claim check) is not extracted.
 - Packages import each other with plain relative paths (`../../manifest/src`), so a vendored copy compiles unchanged.
 
 
