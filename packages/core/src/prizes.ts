@@ -7,6 +7,9 @@ export const MAX_MANUAL_PRIZES = 30;
 export const planOk = (p: PrizePlan): string | null => (!p.prizes.length ? "Add at least one prize." : p.prizes.length > MAX_MANUAL_PRIZES ? "Too many prizes." : null);
 /** Tied winners split equally, floored; the leftover stays with the Organizer (Tambola ties: "share"). */
 export const splitTie = (amount: number, winners: number): { each: number; left: number } => {
+  // No winners (or a bad number) means nobody is paid and the whole amount stays; same rule as shareOut in prize-planner.js.
+  if (!(amount > 0)) return { each: 0, left: 0 };
+  if (!Number.isInteger(winners) || winners < 1) return { each: 0, left: amount };
   const each = Math.floor(amount / winners);
   return { each, left: amount - each * winners };
 };
