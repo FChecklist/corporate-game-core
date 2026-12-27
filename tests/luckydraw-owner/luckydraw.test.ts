@@ -69,7 +69,7 @@ test("REFUSE bad IDs are not entered and get the plain reason", () => {
   const s = auto(1);
   for (const bad of ["", "   ", "--", "A@1", "X".repeat(31)]) {
     expect(luckyDrawRules.step(s, { type: "register", player: bad } as any, 0, running).state.entries).toEqual([]);
-    expect(registerWhy(s, bad, 0, running)).toBe("That ID is not valid.");
+    expect(registerWhy(s, bad, 0, running)).toBe("That Employee ID or Email ID is not valid.");
   }
   expect(fill(s, ["", "--", "A@1"]).entries).toEqual([]);
 });
