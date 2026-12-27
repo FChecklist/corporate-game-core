@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 20
     env:
       # Paths start with ./ so bun treats them as folders, not as name filters.
-      KEPT_TESTS: ./tests/luckydraw-owner
+      KEPT_TESTS: ./tests/luckydraw-owner ./tests/core-owner
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
