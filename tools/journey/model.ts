@@ -1,6 +1,7 @@
 // The journey model: drives the real pure functions of the core through one journey and checks the invariants after every step.
 import { MANIFESTS, type GameId } from "../../packages/manifest/src";
-import { admit, addHost, addCohost, newTeam, getsEndPdf, newClock, pause, resume, start, gameNow, shouldStart, timeOk, MAX_AHEAD_MS, SLOT_MS, MAX_HOSTS, capFor, normId, makeReporter, FUNNEL_EVENTS, drawInit, register, draw, drawReady, elimInit, submit, closeRound, autoDeleteDue, AUTO_DELETE_AFTER_MS, PDF_SEND_WITHIN_MS, PDF_RETRY_HOURS, WAIT_LAPSE_MS, type IdKind } from "../../packages/core/src";
+import { admit, addHost, addCohost, newTeam, getsEndPdf, newClock, pause, resume, start, gameNow, shouldStart, timeOk, MAX_AHEAD_MS, SLOT_MS, MAX_HOSTS, capFor, normId, makeReporter, FUNNEL_EVENTS, elimInit, submit, closeRound, autoDeleteDue, AUTO_DELETE_AFTER_MS, PDF_SEND_WITHIN_MS, PDF_RETRY_HOURS, WAIT_LAPSE_MS, type IdKind } from "../../packages/core/src";
+import { drawInit, register, draw, drawReady } from "../../packages/core/src/luckydraw";
 import { settleFromLog, type Seat } from "../../packages/bingo/src/settle";
 import { LEGAL, guardOk, dataTextOk, say, MSG } from "../../packages/wording/src";
 import type { Journey } from "./catalog";

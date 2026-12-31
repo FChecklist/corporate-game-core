@@ -1,5 +1,6 @@
 // Reference implementation for the Lucky Draw type: register once, registration closes at draw time, the draw uses the public beacon,
 // Note: the live Lucky Draw product does not use draw() below; it uses the rank-based module in packages/luckydraw. This one is kept for the journey tool.
+// GCR-05 (31 Dec 2026): it is no longer exported by packages/core/src/index.ts, so a game cannot pick up this second draw by mistake. Only the journey tool imports this file.
 // auto at the time or a manual Draw press. The Organizer sets winners and prizes; the result is shown to all and e-mailed to winners ("You won").
 export interface DrawState { entries: string[]; closeAt: number; winners: number; mode: "auto" | "manual"; drawn?: string[]; beacon?: string }
 export const drawInit = (closeAt: number, winners: number, mode: "auto" | "manual"): DrawState => ({ entries: [], closeAt, winners, mode });
