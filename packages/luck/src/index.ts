@@ -21,7 +21,10 @@ export const LUCK_REACTIONS = { exact: "boom", near: "nice", miss: "oops", round
 /** Which reaction a press earns. */
 export const reactionFor = (target: number, press: number | undefined | null): string => { const p = pointsFor(target, press); return p === 10 ? LUCK_REACTIONS.exact : p === 5 ? LUCK_REACTIONS.near : LUCK_REACTIONS.miss; };
 export const setupFields: SetupField[] = []; // the Organizer's settings are the prize text and the start mode, which the shared flow already asks
-const fresh = (fate: number): Score => ({ points: 0, exact: 0, fives: 0, reachedAt: 0, fate });
+/** P2-GCR-02: a player with no usable fate number gets the last place in the tie-break. It used to be 0, the best value, so a missing number won every tie.
+ *  Supplied fate numbers work as before; if none is supplied, players stay in the order they were given. */
+export const NO_FATE = Number.MAX_SAFE_INTEGER;
+const fresh = (fate: unknown): Score => ({ points: 0, exact: 0, fives: 0, reachedAt: 0, fate: typeof fate === "number" && Number.isFinite(fate) ? fate : NO_FATE });
 export const luckRules: RulesModule<LuckState, LuckEvent> = {
   manifest: MANIFESTS.luck,
   setupFields,
@@ -32,7 +35,7 @@ export const luckRules: RulesModule<LuckState, LuckEvent> = {
   init(setup, players) {
     if (players.length < 2) throw new Error("at least 2 players are needed");
     const fate = (setup.fate ?? {}) as Record<string, number>, scores: Record<string, Score> = {};
-    for (const p of players) scores[p] = fresh(fate[p] ?? 0);
+    for (const p of players) scores[p] = fresh(fate[p]);
     return { round: 0, scores, over: false };
   },
   step(s, e, _now, clock) {
